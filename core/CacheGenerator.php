@@ -51,6 +51,11 @@ final class CacheGenerator
      */
     public static function cacheHandler(string $tableName): array
     {
+        ErrorLogger::setContext([
+            'component' => 'CacheGenerator',
+            'table' => $tableName,
+        ]);
+
         self::assertAllowedTable($tableName);
 
         if (!self::is_cache_exist($tableName)) {
@@ -66,6 +71,8 @@ final class CacheGenerator
                 "El archivo de caché para '{$tableName}' no devolvió un arreglo válido."
             );
         }
+
+        ErrorLogger::clearContext();
 
         return $cachedData;
     }
@@ -227,6 +234,11 @@ final class CacheGenerator
      */
     private static function assertAllowedTable(string $tableName): void
     {
+        ErrorLogger::setContext([
+            'component' => 'CacheGenerator',
+            'table' => $tableName,
+        ]);
+
         if (!array_key_exists($tableName, self::ALLOWED_TABLES)) {
             throw new InvalidArgumentException(
                 "Tabla no autorizada para generación de caché: '{$tableName}'."

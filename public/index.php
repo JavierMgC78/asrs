@@ -17,10 +17,12 @@ use Asrs\Core\Autoloader;
 use Asrs\Core\Config;
 use Asrs\Core\Connection;
 use Asrs\Core\CacheGenerator;
+use Asrs\Core\ErrorLogger;
 
 
 Autoloader::register();
+ErrorLogger::register();
 
-CacheGenerator::cacheHandler('asrs_roles');
+CacheGenerator::cacheHandler('asrs_rolex');
 
 echo "<h1>Etiqueta prueba de index</h1>";
