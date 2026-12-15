@@ -10,10 +10,12 @@ use RuntimeException;
 use Throwable;
 
 /**
- * Registrador centralizado de errores y excepciones en disco (Parte A).
+ * Registrador centralizado de errores y excepciones en disco (Parte A)
+ * y control seguro de salida en navegador/pantalla (Parte B).
  *
  * Registra errores PHP, warnings, notices, errores fatales y excepciones no
- * capturadas en core/logs/asrs_error.log sin alterar todavía la salida en pantalla.
+ * capturadas en core/logs/asrs_error.log, evitando filtrar rutas, stack traces
+ * o detalles SQL/PDO al navegador.
  */
 final class ErrorLogger
 {
@@ -50,13 +52,19 @@ final class ErrorLogger
     private static array $context = [];
 
     /**
-     * Registra los manejadores globales de errores, excepciones y apagado.
+     * Registra los manejadores globales de errores, excepciones y apagado,
+     * y configura la supresión de errores crudos de PHP en pantalla.
      */
     public static function register(): void
     {
         if (self::$registered) {
             return;
         }
+
+        error_reporting(E_ALL);
+        ini_set('display_errors', '0');
+        ini_set('display_startup_errors', '0');
+        ini_set('log_errors', '1');
 
         set_error_handler([self::class, 'handleError']);
         set_exception_handler([self::class, 'handleException']);
@@ -85,7 +93,7 @@ final class ErrorLogger
 
     /**
      * Manejador global de errores de PHP (warnings, notices, user errors).
-     * Retorna false para preservar el comportamiento actual de salida en pantalla.
+     * Registra el detalle en disco y evita que PHP imprima rutas en pantalla.
      */
     public static function handleError(int $severity, string $message, string $file, int $line): bool
     {
@@ -104,15 +112,19 @@ final class ErrorLogger
             extraContext: []
         );
 
-        // Parte A: preservar el flujo estándar de PHP en pantalla
-        return false;
+        if (in_array($severity, [E_USER_ERROR, E_RECOVERABLE_ERROR], true)) {
+            self::$exceptionHandled = true;
+            self::renderSafeErrorResponse();
+            exit(1);
+        }
+
+        // Parte B: suprimir la salida estándar de PHP para no filtrar rutas ni avisos crudos
+        return true;
     }
 
     /**
      * Manejador global de excepciones no capturadas.
-     * Registra el detalle completo en disco y re-lanza para preservar la salida actual.
-     *
-     * @throws Throwable
+     * Registra el detalle completo en disco y muestra una respuesta segura en pantalla.
      */
     public static function handleException(Throwable $exception): void
     {
@@ -120,8 +132,8 @@ final class ErrorLogger
         self::logThrowable($exception);
         self::clearContext();
 
-        // Parte A: mantener el comportamiento actual en pantalla
-        throw $exception;
+        self::renderSafeErrorResponse();
+        exit(1);
     }
 
     /**
@@ -151,6 +163,8 @@ final class ErrorLogger
             stackTrace: '[No hay stack trace disponible en shutdown para errores fatales]',
             extraContext: []
         );
+
+        self::renderSafeErrorResponse();
     }
 
     /**
@@ -355,6 +369,63 @@ final class ErrorLogger
         }
 
         return $text;
+    }
+
+    /**
+     * Renderiza una respuesta de error limpia y segura en navegador o CLI,
+     * sin exponer rutas del sistema, stack traces ni detalles internos de SQL/PDO.
+     */
+    private static function renderSafeErrorResponse(): void
+    {
+        $isProduction = Config::ENV === 'production';
+
+        if (PHP_SAPI === 'cli') {
+            $cliMessage = $isProduction
+                ? "Error 500: Ha ocurrido un error inesperado.\n"
+                : "Error 500 [local]: Se produjo un error en la aplicación. Consulta core/logs/asrs_error.log para ver el diagnóstico.\n";
+            fwrite(STDERR, $cliMessage);
+            return;
+        }
+
+        while (ob_get_level() > 0) {
+            ob_end_clean();
+        }
+
+        if (!headers_sent()) {
+            http_response_code(500);
+            header('Content-Type: text/html; charset=UTF-8');
+        }
+
+        $title = $isProduction
+            ? '500 - Error interno del servidor'
+            : '500 - Error de aplicación (Entorno local)';
+
+        $bodyMessage = $isProduction
+            ? 'Ha ocurrido un error inesperado. Por favor, inténtalo de nuevo más tarde.'
+            : 'Se produjo un error durante la ejecución. Revisa el registro interno de errores para consultar el diagnóstico completo.';
+
+        echo <<<HTML
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{$title}</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #1e293b; margin: 0; padding: 2rem; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .card { max-width: 520px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.75rem; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
+        h1 { margin: 0 0 0.75rem; font-size: 1.25rem; color: #0f172a; }
+        p { margin: 0; line-height: 1.5; color: #475569; }
+    </style>
+</head>
+<body>
+    <main class="card" role="alert">
+        <h1>{$title}</h1>
+        <p>{$bodyMessage}</p>
+    </main>
+</body>
+</html>
+HTML;
     }
 
     /**

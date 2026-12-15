@@ -1,12 +1,4 @@
-[2026-12-15T20:54:40+01:00] [ENV:local] [InvalidArgumentException] Tabla no autorizada para generación de caché: 'asrs_rolex'.
-File: C:\xampp\htdocs\Proyectos\asrs\core\CacheGenerator.php:243
-Request: CLI
-Context: {"component":"CacheGenerator","table":"asrs_rolex"}
-Stack Trace:
-#0 C:\xampp\htdocs\Proyectos\asrs\core\CacheGenerator.php(59): Asrs\Core\CacheGenerator::assertAllowedTable()
-#1 C:\xampp\htdocs\Proyectos\asrs\public\index.php(26): Asrs\Core\CacheGenerator::cacheHandler()
---------------------------------------------------------------------------------
-[2026-12-15T20:57:11+01:00] [ENV:local] [InvalidArgumentException] Tabla no autorizada para generación de caché: 'asrs_rolex'.
+[2026-12-15T21:03:25+01:00] [ENV:local] [InvalidArgumentException] Tabla no autorizada para generación de caché: 'asrs_rolex'.
 File: C:\xampp\htdocs\Proyectos\asrs\core\CacheGenerator.php:243
 Request: GET /
 Context: {"component":"CacheGenerator","table":"asrs_rolex"}
@@ -14,7 +6,7 @@ Stack Trace:
 #0 C:\xampp\htdocs\Proyectos\asrs\core\CacheGenerator.php(59): Asrs\Core\CacheGenerator::assertAllowedTable()
 #1 C:\xampp\htdocs\Proyectos\asrs\public\index.php(26): Asrs\Core\CacheGenerator::cacheHandler()
 --------------------------------------------------------------------------------
-[2026-12-15T20:57:11+01:00] [ENV:local] [InvalidArgumentException] Tabla no autorizada para generación de caché: 'asrs_rolex'.
+[2026-12-15T21:03:25+01:00] [ENV:local] [InvalidArgumentException] Tabla no autorizada para generación de caché: 'asrs_rolex'.
 File: C:\xampp\htdocs\Proyectos\asrs\core\CacheGenerator.php:243
 Request: GET /favicon.ico
 Context: {"component":"CacheGenerator","table":"asrs_rolex"}
