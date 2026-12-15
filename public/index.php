@@ -21,6 +21,6 @@ use Asrs\Core\CacheGenerator;
 
 Autoloader::register();
 
-CacheGenerator::cacheHandler('asrs_routes');
+CacheGenerator::cacheHandler('asrs_roles');
 
 echo "<h1>Etiqueta prueba de index</h1>";

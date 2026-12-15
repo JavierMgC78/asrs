@@ -29,6 +29,7 @@ final class CacheGenerator
      */
     private const ALLOWED_TABLES = [
         'asrs_routes' => 'SELECT * FROM `asrs_routes`',
+        'asrs_roles' => 'SELECT * FROM `asrs_roles`',
     ];
 
     /**
@@ -121,7 +122,7 @@ final class CacheGenerator
             );
         }
 
-        self::$data = $rows;
+        self::$data = self::indexDataForTable($tableName, $rows);
     }
 
     /**
@@ -177,6 +178,46 @@ final class CacheGenerator
         }
 
         self::$data = [];
+    }
+
+    /**
+     * Indexa los registros según la tabla destino.
+     * Para 'asrs_routes' indexa por la columna 'uri' conservando la fila completa;
+     * para cualquier otra tabla permitida mantiene indexación numérica secuencial.
+     *
+     * @param string $tableName
+     * @param array<int, array<string, mixed>> $rows
+     * @return array<int|string, array<string, mixed>>
+     *
+     * @throws RuntimeException Si en 'asrs_routes' falta 'uri', está vacía o hay duplicados.
+     */
+    private static function indexDataForTable(string $tableName, array $rows): array
+    {
+        if ($tableName !== 'asrs_routes') {
+            return array_values($rows);
+        }
+
+        $indexed = [];
+
+        foreach ($rows as $index => $row) {
+            if (!is_array($row) || !array_key_exists('uri', $row) || !is_string($row['uri']) || trim($row['uri']) === '') {
+                throw new RuntimeException(
+                    "Registro en posición {$index} de 'asrs_routes' no contiene una 'uri' válida para indexar la caché."
+                );
+            }
+
+            $uri = $row['uri'];
+
+            if (array_key_exists($uri, $indexed)) {
+                throw new RuntimeException(
+                    "URI duplicada detectada en 'asrs_routes': '{$uri}'. Se aborta para evitar sobrescritura silenciosa."
+                );
+            }
+
+            $indexed[$uri] = $row;
+        }
+
+        return $indexed;
     }
 
     /**
