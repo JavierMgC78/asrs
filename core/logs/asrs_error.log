@@ -14,3 +14,31 @@ Stack Trace:
 #0 C:\xampp\htdocs\Proyectos\asrs\core\CacheGenerator.php(59): Asrs\Core\CacheGenerator::assertAllowedTable()
 #1 C:\xampp\htdocs\Proyectos\asrs\public\index.php(26): Asrs\Core\CacheGenerator::cacheHandler()
 --------------------------------------------------------------------------------
+[2026-12-15T21:23:12+01:00] [ENV:local] [InvalidArgumentException] Tabla no autorizada para generación de caché: 'asrs_rolex'.
+File: C:\xampp\htdocs\Proyectos\asrs\core\CacheGenerator.php:243
+Request: GET /
+Context: {"component":"CacheGenerator","table":"asrs_rolex"}
+Stack Trace:
+#0 C:\xampp\htdocs\Proyectos\asrs\core\CacheGenerator.php(59): Asrs\Core\CacheGenerator::assertAllowedTable()
+#1 C:\xampp\htdocs\Proyectos\asrs\public\index.php(26): Asrs\Core\CacheGenerator::cacheHandler()
+--------------------------------------------------------------------------------
+[2026-12-15T21:23:12+01:00] [ENV:local] [InvalidArgumentException] Tabla no autorizada para generación de caché: 'asrs_rolex'.
+File: C:\xampp\htdocs\Proyectos\asrs\core\CacheGenerator.php:243
+Request: GET /favicon.ico
+Context: {"component":"CacheGenerator","table":"asrs_rolex"}
+Stack Trace:
+#0 C:\xampp\htdocs\Proyectos\asrs\core\CacheGenerator.php(59): Asrs\Core\CacheGenerator::assertAllowedTable()
+#1 C:\xampp\htdocs\Proyectos\asrs\public\index.php(26): Asrs\Core\CacheGenerator::cacheHandler()
+--------------------------------------------------------------------------------
+[2026-12-16T03:46:58+01:00] [ENV:local] [RuntimeException] Error al consultar los datos de 'asrs_routes' para la caché: Error de conexión a la base de datos: SQLSTATE[HY000] [2002] Se produjo un error durante el intento de conexión ya que la parte conectada no respondió adecuadamente tras un periodo de tiempo, o bien se produjo un error en la conexión establecida ya que el host conectado no ha podido responder
+File: C:\xampp\htdocs\Proyectos\asrs\core\CacheGenerator.php:155
+Request: CLI
+Context: {"component":"CacheGenerator","table":"asrs_routes"}
+Stack Trace:
+#0 C:\xampp\htdocs\Proyectos\asrs\core\CacheGenerator.php(99): Asrs\Core\CacheGenerator::get_data_cache()
+#1 C:\xampp\htdocs\Proyectos\asrs\core\rebuild_cache.php(20): Asrs\Core\CacheGenerator::refreshCache()
+Caused by PDOException: Error de conexión a la base de datos: SQLSTATE[HY000] [2002] Se produjo un error durante el intento de conexión ya que la parte conectada no respondió adecuadamente tras un periodo de tiempo, o bien se produjo un error en la conexión establecida ya que el host conectado no ha podido responder
+#0 C:\xampp\htdocs\Proyectos\asrs\core\CacheGenerator.php(150): Asrs\Core\Connection::getConnection()
+#1 C:\xampp\htdocs\Proyectos\asrs\core\CacheGenerator.php(99): Asrs\Core\CacheGenerator::get_data_cache()
+#2 C:\xampp\htdocs\Proyectos\asrs\core\rebuild_cache.php(20): Asrs\Core\CacheGenerator::refreshCache()
+--------------------------------------------------------------------------------

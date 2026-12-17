@@ -78,6 +78,42 @@ final class CacheGenerator
     }
 
     /**
+     * Fuerza la regeneración explícita del archivo de caché desde la base de datos
+     * (útil vía CLI o panel administrativo tras modificar rutas).
+     *
+     * @param string $tableName Nombre exacto de la tabla fuente permitida.
+     * @return array<int|string, mixed> Datos actualizados y recién cacheados.
+     *
+     * @throws InvalidArgumentException Si la tabla no está en la lista blanca.
+     * @throws RuntimeException Si falla la consulta, no hay datos o falla la escritura.
+     */
+    public static function refreshCache(string $tableName): array
+    {
+        ErrorLogger::setContext([
+            'component' => 'CacheGenerator',
+            'action' => 'refreshCache',
+            'table' => $tableName,
+        ]);
+
+        self::assertAllowedTable($tableName);
+        self::get_data_cache($tableName);
+        self::create_cache_file($tableName);
+
+        $cacheFile = self::buildCachePath($tableName);
+        $cachedData = require $cacheFile;
+
+        if (!is_array($cachedData)) {
+            throw new RuntimeException(
+                "El archivo de caché regenerado para '{$tableName}' no devolvió un arreglo válido."
+            );
+        }
+
+        ErrorLogger::clearContext();
+
+        return $cachedData;
+    }
+
+    /**
      * Verifica si existe el archivo de caché core/caches/{$tableName}.php.
      *
      * @param string $tableName Nombre exacto de la tabla fuente permitida.

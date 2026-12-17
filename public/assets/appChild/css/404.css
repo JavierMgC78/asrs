@@ -1,0 +1,28 @@
+.not-found-box {
+    max-width: 480px;
+    margin: 4rem auto;
+    padding: 2rem;
+    border: 1px solid #d0d7de;
+    border-radius: 8px;
+    text-align: center;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.not-found-box h1 {
+    margin: 0 0 0.5rem;
+    font-size: 2.5rem;
+}
+
+.not-found-box p {
+    margin: 0 0 1.5rem;
+    color: #57606a;
+}
+
+.not-found-link {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    border-radius: 6px;
+    background-color: #1f2328;
+    color: #ffffff;
+}
