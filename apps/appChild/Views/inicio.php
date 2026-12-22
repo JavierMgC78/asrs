@@ -16,12 +16,12 @@
       </div>
 
       <div class="hero__media">
-        <div class="photo-slot photo-slot--landscape" role="img" aria-label="Espacio para fotografía principal del hero">
-          <span class="photo-slot__tag">FOTO 01 · Horizontal (16:9 / 4:3)</span>
-          <p class="photo-slot__desc">
-            <strong>Qué tomar:</strong> Alumnos con uniforme limpio y completo en actividad real (leyendo, experimentando o colaborando con docente), a la altura de sus ojos, luz natural de frente o lado y fondo ordenado.
-          </p>
-        </div>
+        <img
+          src="assets/appChild/img/foto_01.jpeg"
+          alt="Alumnos con uniforme realizando actividades escolares en el aula"
+          class="hero__image"
+          loading="eager"
+        >
       </div>
     </div>
   </section>
@@ -30,12 +30,12 @@
   <section class="section section--alt" id="nosotros-resumen" aria-labelledby="nosotros-title">
     <div class="container split">
       <div class="split__media">
-        <div class="photo-slot photo-slot--landscape" role="img" aria-label="Espacio para fotografía de comunidad e instalaciones">
-          <span class="photo-slot__tag">FOTO 02 · Horizontal (4:3)</span>
-          <p class="photo-slot__desc">
-            <strong>Qué tomar:</strong> Interacción genuina docente–alumno (acompañamiento o retroalimentación) en un salón iluminado y despejado, sin mochilas ni cables visibles.
-          </p>
-        </div>
+        <img
+          src="assets/appChild/img/foto_02.jpeg"
+          alt="Interacción docente y alumnos en un salón de clases iluminado"
+          class="split__image"
+          loading="lazy"
+        >
       </div>
 
       <div class="split__content">
@@ -67,11 +67,13 @@
       <div class="cards-grid cards-grid--3">
         <!-- Preescolar -->
         <article class="level-card level-card--preescolar">
-          <div class="photo-slot photo-slot--card" role="img" aria-label="Espacio para fotografía de Preescolar">
-            <span class="photo-slot__tag">FOTO 03 · Horizontal (3:2)</span>
-            <p class="photo-slot__desc">
-              <strong>Qué tomar:</strong> Niños de Preescolar explorando o jugando con material didáctico, encuadre centrado y aire alrededor.
-            </p>
+          <div class="level-card__media">
+            <img
+              src="assets/appChild/img/foto_03.jpeg"
+              alt="Alumnos de Preescolar explorando y jugando con material didáctico"
+              class="level-card__image"
+              loading="lazy"
+            >
           </div>
           <div class="level-card__body">
             <h3>Preescolar</h3>
@@ -83,11 +85,13 @@
 
         <!-- Primaria -->
         <article class="level-card level-card--primaria">
-          <div class="photo-slot photo-slot--card" role="img" aria-label="Espacio para fotografía de Primaria">
-            <span class="photo-slot__tag">FOTO 04 · Horizontal (3:2)</span>
-            <p class="photo-slot__desc">
-              <strong>Qué tomar:</strong> Alumnos de Primaria trabajando en equipo, leyendo o resolviendo problemas en el aula con luz natural.
-            </p>
+          <div class="level-card__media">
+            <img
+              src="assets/appChild/img/foto_04.webp"
+              alt="Alumnos de Primaria trabajando en equipo en el aula"
+              class="level-card__image"
+              loading="lazy"
+            >
           </div>
           <div class="level-card__body">
             <h3>Primaria</h3>
@@ -99,11 +103,13 @@
 
         <!-- Secundaria -->
         <article class="level-card level-card--secundaria">
-          <div class="photo-slot photo-slot--card" role="img" aria-label="Espacio para fotografía de Secundaria">
-            <span class="photo-slot__tag">FOTO 05 · Horizontal (3:2)</span>
-            <p class="photo-slot__desc">
-              <strong>Qué tomar:</strong> Estudiantes de Secundaria concentrados en proyecto académico o usando tecnología de forma responsable.
-            </p>
+          <div class="level-card__media">
+            <img
+              src="assets/appChild/img/fpto_05.jpeg"
+              alt="Estudiantes de Secundaria concentrados en un proyecto académico"
+              class="level-card__image"
+              loading="lazy"
+            >
           </div>
           <div class="level-card__body">
             <h3>Secundaria</h3>
@@ -150,12 +156,12 @@
   <section class="section" id="seguridad" aria-labelledby="seguridad-title">
     <div class="container split split--reverse">
       <div class="split__media">
-        <div class="photo-slot photo-slot--landscape" role="img" aria-label="Espacio para fotografía de instalaciones seguras">
-          <span class="photo-slot__tag">FOTO 06 · Horizontal (4:3)</span>
-          <p class="photo-slot__desc">
-            <strong>Qué tomar:</strong> Instalaciones limpias, ordenadas e iluminadas (acceso controlado, patio o aula lista para recibir alumnos), sin datos personales ni rostros en listas.
-          </p>
-        </div>
+        <img
+          src="assets/appChild/img/foto_06.jpeg"
+          alt="Instalaciones escolares limpias, ordenadas e iluminadas con acceso controlado"
+          class="split__image"
+          loading="lazy"
+        >
       </div>
 
       <div class="split__content">
@@ -188,14 +194,18 @@
         <!-- Artículo 1 -->
         <article class="post-card">
           <div class="post-card__bar post-card__bar--preescolar"></div>
-          <div class="photo-slot photo-slot--card" role="img" aria-label="Espacio para foto de artículo 1">
-            <span class="photo-slot__tag">FOTO 07 · Horizontal (16:9)</span>
-            <p class="photo-slot__desc">Actividad real de Preescolar sin filtros ni stickers.</p>
+          <div class="post-card__media">
+            <img
+              src="assets/appChild/img/foto_07.jpeg"
+              alt="Actividad real de Preescolar en el aula"
+              class="post-card__image"
+              loading="lazy"
+            >
           </div>
           <div class="post-card__body">
             <span class="post-card__tag">Preescolar</span>
-            <h3>Título del artículo o actividad reciente</h3>
-            <p>Resumen breve de dos líneas sobre lo trabajado en el aula.</p>
+            <h3>Construcción y juego simbólico en el aula</h3>
+            <p>Alumnos exploran formas, colores y equilibrio con bloques de madera acompañados por su docente para fortalecer su autonomía y comunicación.</p>
             <a href="/comunidad" class="link-arrow">Leer más →</a>
           </div>
         </article>
@@ -203,14 +213,18 @@
         <!-- Artículo 2 -->
         <article class="post-card">
           <div class="post-card__bar post-card__bar--primaria"></div>
-          <div class="photo-slot photo-slot--card" role="img" aria-label="Espacio para foto de artículo 2">
-            <span class="photo-slot__tag">FOTO 08 · Horizontal (16:9)</span>
-            <p class="photo-slot__desc">Evidencia de proyecto académico o cultural en Primaria.</p>
+          <div class="post-card__media">
+            <img
+              src="assets/appChild/img/foto_08.jpeg"
+              alt="Proyecto académico o cultural en Primaria"
+              class="post-card__image"
+              loading="lazy"
+            >
           </div>
           <div class="post-card__body">
             <span class="post-card__tag">Primaria</span>
-            <h3>Título del artículo o actividad reciente</h3>
-            <p>Resumen breve de dos líneas sobre el aprendizaje colaborativo.</p>
+            <h3>Feria de ciencias: el ciclo del agua</h3>
+            <p>Equipos de alumnos presentan maquetas y explican procesos naturales con apoyo docente, integrando indagación científica y trabajo colaborativo.</p>
             <a href="/comunidad" class="link-arrow">Leer más →</a>
           </div>
         </article>
@@ -218,14 +232,18 @@
         <!-- Artículo 3 -->
         <article class="post-card">
           <div class="post-card__bar post-card__bar--secundaria"></div>
-          <div class="photo-slot photo-slot--card" role="img" aria-label="Espacio para foto de artículo 3">
-            <span class="photo-slot__tag">FOTO 09 · Horizontal (16:9)</span>
-            <p class="photo-slot__desc">Actividad académica, deportiva o de laboratorio en Secundaria.</p>
+          <div class="post-card__media">
+            <img
+              src="assets/appChild/img/foto_09.jpeg"
+              alt="Actividad académica, deportiva o de laboratorio en Secundaria"
+              class="post-card__image"
+              loading="lazy"
+            >
           </div>
           <div class="post-card__body">
             <span class="post-card__tag">Secundaria</span>
-            <h3>Título del artículo o actividad reciente</h3>
-            <p>Resumen breve de dos líneas sobre el evento o práctica escolar.</p>
+            <h3>Práctica de laboratorio y observación científica</h3>
+            <p>Estudiantes analizan muestras con microscopio y registro de datos bajo protocolo de seguridad, consolidando pensamiento crítico y rigor académico.</p>
             <a href="/comunidad" class="link-arrow">Leer más →</a>
           </div>
         </article>

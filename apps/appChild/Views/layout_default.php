@@ -31,11 +31,11 @@
                 <ul class="cea-nav-list">
                     <li><a href="/inicio" class="<?= in_array($activeUri, ['', 'webcea/inicio'], true) ? 'active' : '' ?>">Inicio</a></li>
                     <li><a href="/nosotros" class="<?= $activeUri === 'webcea/nosotros' ? 'active' : '' ?>">Nosotros</a></li>
-                    <li><a href="webcea/oferta_educativa" class="<?= str_starts_with($activeUri, 'webcea/oferta_educativa') ? 'active' : '' ?>">Oferta Educativa</a></li>
-                    <li><a href="webcea/servicios_care">C.A.R.E.</a></li>
-                    <li><a href="webcea/vida_escolar">Vida Escolar</a></li>
-                    <li><a href="webcea/admisiones">Admisiones</a></li>
-                    <li><a href="webcea/contacto">Contacto</a></li>
+                    <li><a href="/oferta" class="<?= str_starts_with($activeUri, 'webcea/oferta_educativa') ? 'active' : '' ?>">Oferta Educativa</a></li>
+                    <li><a href="/care">C.A.R.E.</a></li>
+                    <li><a href="/vida_escolar">Vida Escolar</a></li>
+                    <li><a href="/admisiones">Admisiones</a></li>
+                    <li><a href="/contacto">Contacto</a></li>
                 </ul>
             </nav>
 

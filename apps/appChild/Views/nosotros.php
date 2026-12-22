@@ -17,12 +17,12 @@
       </div>
 
       <div class="page-hero__media">
-        <div class="photo-slot photo-slot--landscape" role="img" aria-label="Espacio para fotografía institucional de portada">
-          <span class="photo-slot__tag">NOS-01 · Horizontal (4:3)</span>
-          <p class="photo-slot__desc">
-            <strong>Qué tomar:</strong> Fachada o acceso principal del CEA limpio, iluminado y con el escudo visible, o reunión cercana de equipo docente con uniforme completo[cite: 1].
-          </p>
-        </div>
+        <img
+          src="assets/appChild/img/nos_01.jpeg"
+          alt="Fachada principal e instalaciones del Centro Educativo América"
+          class="page-hero__image"
+          loading="eager"
+        >
       </div>
     </div>
   </section>
@@ -45,12 +45,12 @@
       </div>
 
       <div class="split__media">
-        <div class="photo-slot photo-slot--landscape" role="img" aria-label="Espacio para fotografía de trayectoria y archivo">
-          <span class="photo-slot__tag">NOS-02 · Horizontal (3:2)</span>
-          <p class="photo-slot__desc">
-            <strong>Qué tomar:</strong> Aula o espacio de trabajo en actividad real, encuadre horizontal centrado y aire alrededor; evitar collages o marcos decorativos[cite: 1].
-          </p>
-        </div>
+        <img
+          src="assets/appChild/img/nos_02.jpeg"
+          alt="Espacio de trabajo y aula del Centro Educativo América en actividad escolar"
+          class="split__image"
+          loading="lazy"
+        >
       </div>
     </div>
   </section>
@@ -150,11 +150,13 @@
 
       <div class="identidad-grid">
         <div class="escudo-panel">
-          <div class="photo-slot photo-slot--square" role="img" aria-label="Espacio para escudo oficial CEA">
-            <span class="photo-slot__tag">NOS-03 · Cuadrado / PNG limpio</span>
-            <p class="photo-slot__desc">
-              <strong>Qué colocar:</strong> Escudo oficial del CEA (círculos concéntricos) sobre fondo claro, sin distorsión ni efectos añadidos[cite: 1].
-            </p>
+          <div class="escudo-panel__media">
+            <img
+              src="assets/appChild/img/nos_03.png"
+              alt="Escudo oficial del Centro Educativo América"
+              class="escudo-panel__image"
+              loading="lazy"
+            >
           </div>
           <ul class="simbolos-list">
             <li><strong>Escudo (círculos concéntricos):</strong> Protección y tradición académica[cite: 1].</li>
