@@ -41,7 +41,7 @@
 
             <!-- Botón de Acceso / CTA -->
             <div class="cea-actions">
-                <a href="webcea/plataforma" class="cea-btn-access"><i class="fa-solid fa-user-lock"></i> Acceder</a>
+                <a href="/login" class="cea-btn-access"><i class="fa-solid fa-user-lock"></i> Acceder</a>
                 <button class="cea-menu-toggle" id="menuToggle" aria-label="Abrir menú">
                     <i class="fa-solid fa-bars"></i>
                 </button>

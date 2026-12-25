@@ -1,0 +1,224 @@
+.cea-login {
+  --cea-navy: #0c2340;
+  --cea-navy-hover: #143661;
+  --cea-gold: #c5a059;
+  --cea-gold-soft: rgba(197, 160, 89, 0.16);
+  --cea-surface: #ffffff;
+  --cea-bg: #f8fafc;
+  --cea-text: #0f172a;
+  --cea-muted: #475569;
+  --cea-border: #cbd5e1;
+  --cea-error-bg: #fef2f2;
+  --cea-error-border: #fecaca;
+  --cea-error-text: #991b1b;
+  --cea-success-bg: #f0fdf4;
+  --cea-success-border: #bbf7d0;
+  --cea-success-text: #166534;
+
+  background-color: var(--cea-bg);
+  padding: 3.5rem 1.25rem;
+  min-height: calc(100vh - 220px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.cea-login *,
+.cea-login *::before,
+.cea-login *::after {
+  box-sizing: border-box;
+}
+
+.cea-login__container {
+  width: 100%;
+  max-width: 440px;
+}
+
+.cea-login__card {
+  background-color: var(--cea-surface);
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid var(--cea-navy);
+  border-radius: 14px;
+  padding: 2.25rem 2rem;
+  box-shadow: 0 12px 32px rgba(12, 35, 64, 0.08);
+}
+
+.cea-login__header {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.cea-login__eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cea-gold);
+  background-color: var(--cea-gold-soft);
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.cea-login__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--cea-navy);
+}
+
+.cea-login__subtitle {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--cea-muted);
+}
+
+.cea-login__feedback {
+  margin-bottom: 1.25rem;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  border: 1px solid transparent;
+}
+
+.cea-login__feedback--error {
+  background-color: var(--cea-error-bg);
+  border-color: var(--cea-error-border);
+  color: var(--cea-error-text);
+}
+
+.cea-login__feedback--success {
+  background-color: var(--cea-success-bg);
+  border-color: var(--cea-success-border);
+  color: var(--cea-success-text);
+}
+
+.cea-login__form {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.cea-login__field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.cea-login__label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--cea-text);
+}
+
+.cea-login__password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cea-login__input {
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  font-size: 0.96rem;
+  color: var(--cea-text);
+  background-color: #ffffff;
+  border: 1px solid var(--cea-border);
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cea-login__input--password {
+  padding-right: 6.25rem;
+}
+
+.cea-login__input:focus {
+  outline: none;
+  border-color: var(--cea-navy);
+  box-shadow: 0 0 0 3px rgba(12, 35, 64, 0.14);
+}
+
+.cea-login__input--invalid {
+  border-color: #dc2626;
+}
+
+.cea-login__toggle {
+  position: absolute;
+  right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cea-navy);
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cea-login__toggle:hover {
+  background-color: #e2e8f0;
+}
+
+.cea-login__toggle:focus-visible {
+  outline: 2px solid var(--cea-gold);
+  outline-offset: 2px;
+}
+
+.cea-login__submit {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.85rem 1.25rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--cea-navy);
+  border: 1px solid var(--cea-navy);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.cea-login__submit:hover:not(:disabled) {
+  background-color: var(--cea-navy-hover);
+  box-shadow: 0 6px 16px rgba(12, 35, 64, 0.18);
+  transform: translateY(-1px);
+}
+
+.cea-login__submit:focus-visible {
+  outline: 2px solid var(--cea-gold);
+  outline-offset: 2px;
+}
+
+.cea-login__submit:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.cea-login__footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f1f5f9;
+  text-align: center;
+}
+
+.cea-login__footer p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--cea-muted);
+}
+
+@media (max-width: 480px) {
+  .cea-login {
+    padding: 2rem 1rem;
+  }
+
+  .cea-login__card {
+    padding: 1.75rem 1.25rem;
+  }
+}

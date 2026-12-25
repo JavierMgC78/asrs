@@ -128,12 +128,25 @@ final class Router
     }
 
     /**
-     * Despacha una ruta pública activa hacia LoadView.
+     * Despacha una ruta pública activa hacia su controlador (si es POST con
+     * controlador configurado) o hacia LoadView para renderizar la vista.
      *
      * @param array<string, mixed> $route
      */
     private function dispatchRoute(array $route): void
     {
+        $requestMethod = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
+        $controllerName = isset($route['controller']) && is_string($route['controller']) ? trim($route['controller']) : '';
+        $methodName = isset($route['method']) && is_string($route['method']) ? trim($route['method']) : '';
+
+        if ($requestMethod === 'POST' && $controllerName !== '' && $methodName !== '') {
+            $appName = isset($route['app']) && is_string($route['app']) && trim($route['app']) !== ''
+                ? trim($route['app'])
+                : 'appChild';
+            $this->invokeControllerAction($appName, $controllerName, $methodName);
+            return;
+        }
+
         $routeData = [
             'app' => $route['app'] ?? 'appChild',
             'layout_name' => $route['layout_name'] ?? 'layout_default',
@@ -145,6 +158,40 @@ final class Router
         ];
 
         $this->loadView->viewHandler($routeData);
+    }
+
+    /**
+     * Resuelve e invoca un controlador de aplicación o del núcleo de forma segura.
+     *
+     * @throws RuntimeException Si el controlador o método no es válido o no existe.
+     */
+    private function invokeControllerAction(string $appName, string $controllerName, string $methodName): void
+    {
+        $identifierPattern = '/^[a-zA-Z_][a-zA-Z0-9_]*$/';
+        if (preg_match($identifierPattern, $controllerName) !== 1 || preg_match($identifierPattern, $methodName) !== 1) {
+            throw new RuntimeException('Definición de controlador o método inválida en la ruta.');
+        }
+
+        $appNamespace = 'Apps\\' . ucfirst($appName) . '\\Controllers\\' . $controllerName;
+        $coreNamespace = 'Asrs\\Core\\Controllers\\' . $controllerName;
+
+        $targetClass = null;
+        if (class_exists($appNamespace)) {
+            $targetClass = $appNamespace;
+        } elseif (class_exists($coreNamespace)) {
+            $targetClass = $coreNamespace;
+        }
+
+        if ($targetClass === null) {
+            throw new RuntimeException("No se encontró el controlador '{$controllerName}'.");
+        }
+
+        $instance = new $targetClass();
+        if (!method_exists($instance, $methodName)) {
+            throw new RuntimeException("El método '{$methodName}' no existe en '{$controllerName}'.");
+        }
+
+        $instance->{$methodName}();
     }
 
     /**
